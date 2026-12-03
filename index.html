@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <style>
 /* =========================================================
    UMANA — SISTEMA DE DISEÑO "CUADERNO ACADÉMICO"
@@ -2099,6 +2100,39 @@ a:focus-visible, summary:focus-visible, label:focus-visible {
     }
 }
 
+
+/* =========================================================
+   MAPA DE PROFESORES
+   ========================================================= */
+.coverage { background: linear-gradient(180deg, var(--pine-light) 0%, var(--paper) 100%); }
+.coverage-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 24px; }
+.cov-chip { font-family: 'Poppins', sans-serif; font-size: .85rem; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--paper-card); color: var(--ink-deep); cursor: pointer; transition: var(--transition); }
+.cov-chip:hover { border-color: var(--ink-soft); }
+.cov-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.coverage-grid { display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start; }
+.coverage-map { height: 560px; border-radius: var(--radius); border: 2px solid var(--line); box-shadow: var(--shadow); overflow: hidden; background: var(--pine-light); z-index: 0; }
+.coverage-card { background: var(--paper-card); border: 2px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+.coverage-card h3 { font-family: 'Baloo 2', cursive; font-size: 1.5rem; color: var(--ink); margin: 0 0 2px; line-height: 1.2; }
+.cov-zone { color: var(--text-muted); font-size: .9rem; margin: 0 0 16px; }
+.cov-label { font-weight: 600; font-size: .85rem; color: var(--ink-deep); margin: 0 0 8px; }
+.cov-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.cov-tag { background: var(--pine-light); color: var(--ink-deep); font-size: .85rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; }
+.cov-actions { display: grid; gap: 10px; }
+.cov-actions .btn { width: 100%; justify-content: center; text-align: center; }
+.cov-profile { display: none; margin-top: 18px; padding-top: 18px; border-top: 2px dashed var(--line); font-size: .92rem; }
+.cov-profile.open { display: block; }
+.cov-profile dt { font-weight: 600; color: var(--ink); margin-top: 10px; font-size: .82rem; }
+.cov-profile dd { margin: 2px 0 0; color: var(--text); }
+.cov-empty { color: var(--text-muted); text-align: center; padding: 28px 8px; }
+.cov-note { margin: 20px auto 0; max-width: 680px; text-align: center; color: var(--text-muted); font-size: .85rem; }
+.cov-pin { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--ink); border: 3px solid #fff; box-shadow: var(--shadow); }
+.cov-pin.sede { background: var(--mustard); width: 36px; height: 36px; }
+.cov-pin.sel { background: var(--mustard); outline: 3px solid var(--ink-deep); }
+.cov-pin.dim { opacity: .25; }
+@media (max-width: 900px) {
+    .coverage-grid { grid-template-columns: 1fr; }
+    .coverage-map { height: 420px; }
+}
 </style>
 </head>
 <body>
@@ -2123,6 +2157,7 @@ a:focus-visible, summary:focus-visible, label:focus-visible {
                 <a href="#nosotros">Nosotros</a>
                 <a href="#servicios">Servicios</a>
                 <a href="#materias">Materias</a>
+                <a href="#profesores">Profesores</a>
                 <a href="#ingresos">Ingresos</a>
                 <a href="#precios">Precios</a>
                 <a href="#turnos">Pedir turno</a>
@@ -2803,6 +2838,27 @@ a:focus-visible, summary:focus-visible, label:focus-visible {
                 </p>
             </div>
         </section>
+        <!-- =====================================================
+             MAPA DE PROFESORES
+        ====================================================== -->
+        <section class="section coverage" id="profesores">
+            <div class="container">
+                <div class="section-heading center">
+                    <span class="eyebrow">NUESTROS PROFESORES</span>
+                    <h2>Profesores cerca de tu casa</h2>
+                    <p>Tocá un punto del mapa para ver qué materias enseña cada profesor y pedir tu clase.</p>
+                </div>
+                <div class="coverage-filters" id="covFilters" aria-label="Filtrar por materia"></div>
+                <div class="coverage-grid">
+                    <div class="coverage-map" id="covMap" role="application" aria-label="Mapa con la zona de cada profesor"></div>
+                    <aside class="coverage-card" id="covCard" aria-live="polite">
+                        <p class="cov-empty">Elegí un punto del mapa para ver al profesor y las materias que enseña.</p>
+                    </aside>
+                </div>
+                <p class="cov-note">Cada punto marca la zona aproximada donde da clases el profesor, no su domicilio.</p>
+            </div>
+        </section>
+
         <!-- =====================================================
              INGRESOS
         ====================================================== -->
@@ -3641,6 +3697,83 @@ a:focus-visible, summary:focus-visible, label:focus-visible {
             $("turnoOk").style.display = "none";
             form.style.display = "block";
             $("turnoCopiar").textContent = "Copiar mensaje";
+        });
+    })();
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script>
+    (function () {
+        var WA = "542646280182";
+        /* ====== EDITAR ACÁ: un profesor por línea ======
+           n: nombre · z: zona · la/lo: coordenadas · m: materias
+           (los datos de abajo son de ejemplo, reemplazalos por los reales) */
+        var PROFES = [
+            { n: "Profesora Ana",     z: "Capital · Rioja y Belgrano",            la: -31.5447892, lo: -68.5206034, m: ["Matemática", "Física"] },
+            { n: "Profesor Bruno",    z: "Capital · cerca de Biblioteca Franklin", la: -31.5355329, lo: -68.5249681, m: ["Lengua", "Historia"] },
+            { n: "Profesora Carla",   z: "Capital · cerca de calle Nuche",         la: -31.5441,    lo: -68.5439,    m: ["Inglés"] },
+            { n: "Profesor Diego",    z: "Chimbas · Mendoza y Mons. Di Stéfano",   la: -31.4898,    lo: -68.5338,    m: ["Química", "Biología"] },
+            { n: "Profesora Elena",   z: "Chimbas · Reconquista y Cipolletti",     la: -31.5012143, lo: -68.56735,   m: ["Matemática", "Contabilidad"] },
+            { n: "Profesor Fabián",   z: "Rivadavia · San Lorenzo y Gardel",       la: -31.553603,  lo: -68.563519,  m: ["Física", "Programación"] },
+            { n: "Profesora Gisela",  z: "Santa Lucía · Sarmiento y El Leoncito",  la: -31.53985,   lo: -68.489155,  m: ["Inglés", "Lengua"] },
+            { n: "Profesor Hugo",     z: "Rivadavia · San Miguel y Cabot",         la: -31.5509285, lo: -68.5658005, m: ["Matemática", "Química"] },
+            { n: "Profesora Inés",    z: "El Mogote",                              la: -31.4881,    lo: -68.4354,    m: ["Historia", "Biología"] },
+            { n: "Profesor Julián",   z: "Rivadavia · Barrio Rivadavia Norte",     la: -31.513,     lo: -68.5824,    m: ["Programación", "Contabilidad"] }
+        ];
+        var SEDE = { la: -31.5614874, lo: -68.5523149 };
+
+        var box = document.getElementById("covMap");
+        if (!box) return;
+        if (typeof L === "undefined") { box.innerHTML = '<p class="cov-empty">No se pudo cargar el mapa. Escribinos por WhatsApp y te ayudamos.</p>'; return; }
+
+        var map = L.map(box, { scrollWheelZoom: false }).setView([-31.535, -68.53], 12);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
+        map.on("click", function () { map.scrollWheelZoom.enable(); });
+
+        var card = document.getElementById("covCard"), items = [], flt = null;
+        function pinIcon(c, s) { return L.divIcon({ className: "", html: '<div class="cov-pin ' + c + '"></div>', iconSize: [s, s], iconAnchor: [s / 2, s] }); }
+        function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+        var sede = L.marker([SEDE.la, SEDE.lo], { icon: pinIcon("sede", 36), title: "Centro de Estudios UMANA" }).addTo(map);
+        sede.on("click", function () {
+            card.innerHTML = '<h3>Centro de Estudios UMANA</h3><p class="cov-zone">Tomás Godoy Cruz 1968 Oeste, Rawson</p>' +
+                '<p>Nuestra sede. También podés tomar clases con un profesor de tu zona.</p><div class="cov-actions">' +
+                '<a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + SEDE.la + ',' + SEDE.lo + '">Cómo llegar</a></div>';
+        });
+
+        PROFES.forEach(function (p) {
+            var mk = L.marker([p.la, p.lo], { icon: pinIcon("", 30), title: p.n, keyboard: true }).addTo(map);
+            var it = { p: p, mk: mk };
+            mk.on("click", function () { show(it); });
+            items.push(it);
+        });
+
+        function paint(it, cls) { var e = it.mk.getElement(); if (e) e.firstChild.className = "cov-pin " + cls; }
+        function show(it) {
+            items.forEach(function (o) { paint(o, o === it ? "sel" : (flt && o.p.m.indexOf(flt) < 0 ? "dim" : "")); });
+            var p = it.p, msg = encodeURIComponent("Hola! Quiero pedir clases con " + p.n + " (" + p.m.join(", ") + "), zona " + p.z + ".");
+            card.innerHTML = "<h3>" + esc(p.n) + '</h3><p class="cov-zone">' + esc(p.z) + '</p><p class="cov-label">Materias que enseña</p><div class="cov-tags">' +
+                p.m.map(function (m) { return '<span class="cov-tag">' + esc(m) + "</span>"; }).join("") + '</div><div class="cov-actions">' +
+                '<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/' + WA + "?text=" + msg + '">Pedir clase por WhatsApp</a>' +
+                '<button type="button" class="btn btn-outline" id="covPb">Ver perfil</button></div>' +
+                '<dl class="cov-profile" id="covPf"><dt>Niveles</dt><dd>Secundario y universitario</dd><dt>Modalidad</dt><dd>Presencial en su zona o virtual</dd>' +
+                '<dt>Disponibilidad</dt><dd>Lunes a viernes por la tarde</dd><dt>Sobre mí</dt><dd>Texto de ejemplo: formación, experiencia y forma de enseñar.</dd></dl>';
+            document.getElementById("covPb").onclick = function () { var o = document.getElementById("covPf").classList.toggle("open"); this.textContent = o ? "Ocultar perfil" : "Ver perfil"; };
+        }
+
+        var mats = [];
+        PROFES.forEach(function (p) { p.m.forEach(function (m) { if (mats.indexOf(m) < 0) mats.push(m); }); });
+        mats.sort();
+        var F = document.getElementById("covFilters");
+        ["Todas"].concat(mats).forEach(function (m) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "cov-chip" + (m === "Todas" ? " on" : ""); b.textContent = m;
+            b.onclick = function () {
+                flt = m === "Todas" ? null : m;
+                [].forEach.call(F.children, function (c) { c.classList.toggle("on", c === b); });
+                items.forEach(function (o) { paint(o, flt && o.p.m.indexOf(flt) < 0 ? "dim" : ""); });
+            };
+            F.appendChild(b);
         });
     })();
     </script>
