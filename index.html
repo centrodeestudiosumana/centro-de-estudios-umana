@@ -2149,6 +2149,99 @@ a:focus-visible, summary:focus-visible, label:focus-visible {
     .coverage-map { height: 420px; }
     .coverage-card { max-height: none; }
 }
+
+/* =========================================================
+   CELULAR: menú fijo con pestañas y ajustes de diseño
+   ========================================================= */
+.nav-menu a.active { color: var(--mustard-dark); }
+.cov-mobile-only { display: none; }
+body { overflow-x: clip; }
+img { max-width: 100%; }
+
+@media (max-width: 768px) {
+    html { scroll-padding-top: 112px; }
+    section[id], footer[id] { scroll-margin-top: 112px; }
+    .container { padding: 0 18px; }
+
+    /* Barra superior fija: marca arriba y pestañas deslizables debajo */
+    .navbar { padding: 8px 0 0; }
+    .nav-container { flex-wrap: wrap; row-gap: 4px; justify-content: flex-start; }
+    .brand { gap: 10px; }
+    .brand-logo-img { width: 38px; height: 38px; }
+    .brand-info strong { font-size: 1rem; }
+    .brand-info span { display: none; }
+    .nav-menu {
+        display: flex !important;
+        order: 2;
+        flex: 0 0 calc(100% + 36px);
+        margin: 0 -18px;
+        padding: 6px 18px 10px;
+        gap: 8px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+    }
+    .nav-menu::-webkit-scrollbar { display: none; }
+    .nav-menu a, .nav-menu .nav-plan-link {
+        flex: 0 0 auto;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--paper-card);
+        border: 1px solid var(--line);
+        font-size: 0.85rem;
+        white-space: nowrap;
+        scroll-snap-align: start;
+    }
+    .nav-menu a::after { display: none !important; }
+    .nav-menu a.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .nav-menu .nav-button { padding: 8px 14px; box-shadow: none; }
+
+    /* Espaciados y textos */
+    .section { padding: 52px 0; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading h2 { font-size: 1.85rem; }
+    .hero { padding: 44px 0 56px; }
+    .hero-content h1 { font-size: 2.1rem; margin-bottom: 18px; }
+    .hero-buttons { flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .hero-buttons .btn { width: 100%; }
+    .btn { padding: 13px 22px; }
+    .footer { padding: 48px 0 0; }
+    input, select, textarea { font-size: 16px; }
+
+    /* Precios: modalidades deslizables y fijas mientras se recorren las tarjetas */
+    .pricing-modes {
+        position: sticky;
+        top: 104px;
+        z-index: 20;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: -12px -18px 24px;
+        padding: 8px 18px;
+        background: rgba(245, 250, 251, 0.94);
+        backdrop-filter: blur(8px);
+    }
+    .pricing-modes::-webkit-scrollbar { display: none; }
+    .pricing-modes label { flex: 0 0 auto; white-space: nowrap; }
+    .price-card { padding: 22px 18px; }
+
+    /* Mapa de profesores */
+    .cov-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; width: 100%; scrollbar-width: none; padding-bottom: 2px; }
+    .cov-row::-webkit-scrollbar { display: none; }
+    .cov-row > *, .cov-chip { flex: 0 0 auto; white-space: nowrap; }
+    .cov-filters { justify-items: stretch; }
+    .coverage-map { height: 340px; }
+    .coverage-card { scroll-margin-top: 112px; padding: 16px; }
+    .cov-mobile-only { display: block; }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 { font-size: 1.85rem; }
+    .section-heading h2 { font-size: 1.65rem; }
+    .whatsapp { bottom: 16px; right: 16px; padding: 11px 16px; }
+}
 </style>
 </head>
 <body>
@@ -2873,6 +2966,7 @@ a:focus-visible, summary:focus-visible, label:focus-visible {
                     <div class="coverage-map" id="covMap" role="application" aria-label="Mapa con las zonas de los profesores"></div>
                     <aside class="coverage-card" id="covCard" aria-live="polite"></aside>
                 </div>
+                <p class="cov-note cov-mobile-only">En el celular, usá dos dedos para mover y acercar el mapa.</p>
                 <p class="cov-note"><strong>Los puntos del mapa son lugares de referencia</strong> (barrios, plazas o zonas cercanas), no el domicilio de los profesores. La dirección exacta, las clases a domicilio y las online se coordinan por WhatsApp.</p>
             </div>
         </section>
@@ -3813,15 +3907,34 @@ a:focus-visible, summary:focus-visible, label:focus-visible {
 
         /* mapa */
         if (typeof L === "undefined") { box.innerHTML = '<p class="cov-empty">No se pudo cargar el mapa. Escribinos por WhatsApp y te ayudamos.</p>'; render(); return; }
-        map = L.map(box, { scrollWheelZoom: false }).setView([-31.535, -68.53], 12);
+        map = L.map(box, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false }).setView([-31.535, -68.53], 12);
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
         map.on("click", function () { map.scrollWheelZoom.enable(); });
         Object.keys(ZONAS).forEach(function (k) {
             var z = ZONAS[k];
             pins[k] = L.marker([z.la, z.lo], { icon: icon("", 32, 0), title: z.n, keyboard: true }).addTo(map);
-            pins[k].on("click", function () { st.z = k; render(); });
+            pins[k].on("click", function () { st.z = k; render(); if (window.innerWidth <= 900) card.scrollIntoView({ behavior: "smooth", block: "start" }); });
         });
         render();
+    })();
+    </script>
+    <script>
+    /* Pestaña activa del menú según la sección que se está viendo */
+    (function () {
+        var links = [].slice.call(document.querySelectorAll('.nav-menu a[href^="#"]')), map = {};
+        links.forEach(function (l) { map[l.getAttribute("href").slice(1)] = l; });
+        var secs = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+        if (!("IntersectionObserver" in window) || !secs.length) return;
+        function setActive(id) {
+            links.forEach(function (l) { l.classList.toggle("active", l === map[id]); });
+            var a = map[id], nav = a && a.parentNode;
+            if (nav && nav.scrollWidth > nav.clientWidth) {
+                var left = a.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - (nav.clientWidth - a.offsetWidth) / 2;
+                nav.scrollTo({ left: left, behavior: "smooth" });
+            }
+        }
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); }); }, { rootMargin: "-30% 0px -65% 0px" });
+        secs.forEach(function (x) { io.observe(x); });
     })();
     </script>
 </body>
