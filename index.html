@@ -2158,44 +2158,68 @@ a:focus-visible, summary:focus-visible, label:focus-visible {
 body { overflow-x: clip; }
 img { max-width: 100%; }
 
-@media (max-width: 768px) {
+
+/* Nosotros sin tarjetas: foto + texto lado a lado */
+.about-grid { grid-template-columns: 1fr; }
+.about-main { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-content: center; align-items: center; }
+.about-main .about-photo { grid-row: 1 / span 3; margin-bottom: 0; }
+.about-main > p { grid-column: 2; }
+@media (max-width: 900px) {
+    .about-main { grid-template-columns: 1fr; }
+    .about-main .about-photo { grid-row: auto; margin-bottom: 24px; }
+    .about-main > p { grid-column: 1; }
+}
+
+@media (max-width: 1280px) {
     html { scroll-padding-top: 112px; }
     section[id], footer[id] { scroll-margin-top: 112px; }
+
+/* Barra superior fija: marca arriba y pestañas deslizables debajo */
+.navbar { padding: 8px 0 0; }
+.nav-container { flex-wrap: wrap; row-gap: 4px; justify-content: flex-start; }
+.brand { gap: 10px; }
+.brand-logo-img { width: 38px; height: 38px; }
+.brand-info strong { font-size: 1rem; }
+.brand-info span { display: none; }
+.nav-menu {
+    display: flex !important;
+    order: 2;
+    flex: 0 0 calc(100% + 48px);
+    margin: 0 -24px;
+    padding: 6px 24px 10px;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+}
+.nav-menu::-webkit-scrollbar { display: none; }
+.nav-menu a, .nav-menu .nav-plan-link {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    scroll-snap-align: start;
+}
+.nav-menu a::after { display: none !important; }
+.nav-menu a.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.nav-menu .nav-button { padding: 8px 14px; box-shadow: none; }
+}
+
+@media (min-width: 1281px) {
+    .nav-container { max-width: 1400px; }
+    .nav-menu { gap: 16px; }
+    .nav-menu a { font-size: 0.86rem; }
+}
+.brand-info strong, .nav-menu a, .nav-menu .nav-plan-link { white-space: nowrap; }
+
+@media (max-width: 768px) {
     .container { padding: 0 18px; }
 
-    /* Barra superior fija: marca arriba y pestañas deslizables debajo */
-    .navbar { padding: 8px 0 0; }
-    .nav-container { flex-wrap: wrap; row-gap: 4px; justify-content: flex-start; }
-    .brand { gap: 10px; }
-    .brand-logo-img { width: 38px; height: 38px; }
-    .brand-info strong { font-size: 1rem; }
-    .brand-info span { display: none; }
-    .nav-menu {
-        display: flex !important;
-        order: 2;
-        flex: 0 0 calc(100% + 36px);
-        margin: 0 -18px;
-        padding: 6px 18px 10px;
-        gap: 8px;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        scroll-snap-type: x proximity;
-    }
-    .nav-menu::-webkit-scrollbar { display: none; }
-    .nav-menu a, .nav-menu .nav-plan-link {
-        flex: 0 0 auto;
-        padding: 8px 14px;
-        border-radius: 999px;
-        background: var(--paper-card);
-        border: 1px solid var(--line);
-        font-size: 0.85rem;
-        white-space: nowrap;
-        scroll-snap-align: start;
-    }
-    .nav-menu a::after { display: none !important; }
-    .nav-menu a.active { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .nav-menu .nav-button { padding: 8px 14px; box-shadow: none; }
+    .nav-menu { flex-basis: calc(100% + 36px); margin: 0 -18px; padding: 6px 18px 10px; }
 
     /* Espaciados y textos */
     .section { padding: 52px 0; }
@@ -2427,32 +2451,6 @@ img { max-width: 100%; }
                             Contamos con clases personalizadas y grupales,
                             en modalidad presencial y online.
                         </p>
-                    </div>
-                    <div class="about-values">
-                        <div class="value-card">
-                            <div class="value-icon">01</div>
-                            <h3>Comprender</h3>
-                            <p>
-                                Buscamos que cada contenido pueda ser
-                                entendido y aplicado.
-                            </p>
-                        </div>
-                        <div class="value-card">
-                            <div class="value-icon">02</div>
-                            <h3>Aprender</h3>
-                            <p>
-                                Incorporamos herramientas y métodos
-                                para mejorar el aprendizaje.
-                            </p>
-                        </div>
-                        <div class="value-card">
-                            <div class="value-icon">03</div>
-                            <h3>Avanzar</h3>
-                            <p>
-                                Te acompañamos para alcanzar tus
-                                objetivos académicos.
-                            </p>
-                        </div>
                     </div>
                 </div>
             </div>
