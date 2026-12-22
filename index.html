@@ -2266,6 +2266,18 @@ img { max-width: 100%; }
     .section-heading h2 { font-size: 1.65rem; }
     .whatsapp { bottom: 16px; right: 16px; padding: 11px 16px; }
 }
+/* Clases grupales */
+.price-block-title { font-family: 'Baloo 2', cursive; font-size: 1.6rem; color: var(--ink-deep); text-align: center; margin: 0 0 10px; }
+.group-block { margin: 0 auto 40px; text-align: center; }
+.group-badge { display: inline-block; background: var(--ink-deep); color: #fff; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.5px; padding: 8px 22px; border-radius: 999px; margin-bottom: 24px; }
+.group-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)); gap: 22px; justify-content: center; margin-bottom: 26px; }
+.group-card { --c: var(--mustard); border: 3px solid var(--c); border-radius: var(--radius); background: var(--paper-card); overflow: hidden; box-shadow: var(--shadow); }
+.group-card.secundario { --c: var(--ink-deep); }
+.group-level { background: var(--c); color: #fff; font-weight: 700; letter-spacing: 0.5px; padding: 12px; }
+.group-body { padding: 22px 16px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.group-body strong { font-family: 'Baloo 2', cursive; font-size: 2.4rem; line-height: 1; color: var(--c); }
+.group-pack { background: var(--c); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 6px 16px; border-radius: 999px; }
+@media (max-width: 480px) { .group-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -3103,7 +3115,7 @@ img { max-width: 100%; }
                             Clase individual
                         </h3>
                         <span class="price-description">
-                            Precio por hora
+                            Clase personalizada · precio por hora
                         </span>
                         <div class="price-list">
                             <div>
@@ -3134,10 +3146,47 @@ img { max-width: 100%; }
                     </article>
                     <article class="price-card paper-card">
                         <h3>
+                            Pack 10 horas
+                        </h3>
+                        <span class="price-description">
+                            Clases personalizadas · total por mes
+                        </span>
+                        <div class="price-list">
+                            <div>
+                                <span>Primario</span>
+                                <strong class="p-online">$95.000<small>$9.500 x hora</small></strong>
+                                <strong class="p-profe">$95.000<small>$9.500 x hora</small></strong>
+                                <strong class="p-biblio">$122.000<small>$12.200 x hora</small></strong>
+                                <strong class="p-alumno">$128.000<small>$12.800 x hora</small></strong>
+                            </div>
+                            <div>
+                                <span>Secundario</span>
+                                <strong class="p-online">$104.500<small>$10.450 x hora</small></strong>
+                                <strong class="p-profe">$104.500<small>$10.450 x hora</small></strong>
+                                <strong class="p-biblio">$131.500<small>$13.150 x hora</small></strong>
+                                <strong class="p-alumno">$137.500<small>$13.750 x hora</small></strong>
+                            </div>
+                            <div>
+                                <span>Universitario</span>
+                                <strong class="p-online">$114.000<small>$11.400 x hora</small></strong>
+                                <strong class="p-profe">$114.000<small>$11.400 x hora</small></strong>
+                                <strong class="p-biblio">$141.000<small>$14.100 x hora</small></strong>
+                                <strong class="p-alumno">$147.000<small>$14.700 x hora</small></strong>
+                            </div>
+                        </div>
+                        <a href="#turnos">
+                            Pedir turno →
+                        </a>
+                    </article>
+                    <article class="price-card popular paper-card">
+                        <span class="popular-label">
+                            MÁS ELEGIDO
+                        </span>
+                        <h3>
                             Pack 15 horas
                         </h3>
                         <span class="price-description">
-                            Total por mes
+                            Clases personalizadas · total por mes
                         </span>
                         <div class="price-list">
                             <div>
@@ -3166,71 +3215,34 @@ img { max-width: 100%; }
                             Pedir turno →
                         </a>
                     </article>
-                    <article class="price-card popular paper-card">
-                        <span class="popular-label">
-                            MÁS ELEGIDO
-                        </span>
+                    <article class="price-card paper-card">
                         <h3>
                             Pack 20 horas
                         </h3>
                         <span class="price-description">
-                            Total por mes
+                            Clases personalizadas · total por mes
                         </span>
                         <div class="price-list">
                             <div>
                                 <span>Primario</span>
-                                <strong class="p-online">$170.000<small>$8.500 x hora</small></strong>
-                                <strong class="p-profe">$170.000<small>$8.500 x hora</small></strong>
-                                <strong class="p-biblio">$224.000<small>$11.200 x hora</small></strong>
-                                <strong class="p-alumno">$236.000<small>$11.800 x hora</small></strong>
+                                <strong class="p-online">$160.000<small>$8.000 x hora</small></strong>
+                                <strong class="p-profe">$160.000<small>$8.000 x hora</small></strong>
+                                <strong class="p-biblio">$214.000<small>$10.700 x hora</small></strong>
+                                <strong class="p-alumno">$226.000<small>$11.300 x hora</small></strong>
                             </div>
                             <div>
                                 <span>Secundario</span>
-                                <strong class="p-online">$187.000<small>$9.350 x hora</small></strong>
-                                <strong class="p-profe">$187.000<small>$9.350 x hora</small></strong>
-                                <strong class="p-biblio">$241.000<small>$12.050 x hora</small></strong>
-                                <strong class="p-alumno">$253.000<small>$12.650 x hora</small></strong>
+                                <strong class="p-online">$176.000<small>$8.800 x hora</small></strong>
+                                <strong class="p-profe">$176.000<small>$8.800 x hora</small></strong>
+                                <strong class="p-biblio">$230.000<small>$11.500 x hora</small></strong>
+                                <strong class="p-alumno">$242.000<small>$12.100 x hora</small></strong>
                             </div>
                             <div>
                                 <span>Universitario</span>
-                                <strong class="p-online">$204.000<small>$10.200 x hora</small></strong>
-                                <strong class="p-profe">$204.000<small>$10.200 x hora</small></strong>
-                                <strong class="p-biblio">$258.000<small>$12.900 x hora</small></strong>
-                                <strong class="p-alumno">$270.000<small>$13.500 x hora</small></strong>
-                            </div>
-                        </div>
-                        <a href="#turnos">
-                            Pedir turno →
-                        </a>
-                    </article>
-                    <article class="price-card paper-card">
-                        <h3>
-                            Pack 25 horas
-                        </h3>
-                        <span class="price-description">
-                            Total por mes
-                        </span>
-                        <div class="price-list">
-                            <div>
-                                <span>Primario</span>
-                                <strong class="p-online">$200.000<small>$8.000 x hora</small></strong>
-                                <strong class="p-profe">$200.000<small>$8.000 x hora</small></strong>
-                                <strong class="p-biblio">$267.500<small>$10.700 x hora</small></strong>
-                                <strong class="p-alumno">$282.500<small>$11.300 x hora</small></strong>
-                            </div>
-                            <div>
-                                <span>Secundario</span>
-                                <strong class="p-online">$220.000<small>$8.800 x hora</small></strong>
-                                <strong class="p-profe">$220.000<small>$8.800 x hora</small></strong>
-                                <strong class="p-biblio">$287.500<small>$11.500 x hora</small></strong>
-                                <strong class="p-alumno">$302.500<small>$12.100 x hora</small></strong>
-                            </div>
-                            <div>
-                                <span>Universitario</span>
-                                <strong class="p-online">$240.000<small>$9.600 x hora</small></strong>
-                                <strong class="p-profe">$240.000<small>$9.600 x hora</small></strong>
-                                <strong class="p-biblio">$307.500<small>$12.300 x hora</small></strong>
-                                <strong class="p-alumno">$322.500<small>$12.900 x hora</small></strong>
+                                <strong class="p-online">$192.000<small>$9.600 x hora</small></strong>
+                                <strong class="p-profe">$192.000<small>$9.600 x hora</small></strong>
+                                <strong class="p-biblio">$246.000<small>$12.300 x hora</small></strong>
+                                <strong class="p-alumno">$258.000<small>$12.900 x hora</small></strong>
                             </div>
                         </div>
                         <a href="#turnos">
@@ -3238,10 +3250,37 @@ img { max-width: 100%; }
                         </a>
                     </article>
                 </div>
+                <div class="group-block">
+                    <h3 class="price-block-title">
+                        Clases grupales de Matemática, Física y Química
+                    </h3>
+                    <span class="group-badge">
+                        GRUPOS REDUCIDOS
+                    </span>
+                    <div class="group-grid">
+                        <article class="group-card primario">
+                            <div class="group-level">PRIMARIO</div>
+                            <div class="group-body">
+                                <strong>$80.000</strong>
+                                <span class="group-pack">PACK 10 HORAS</span>
+                            </div>
+                        </article>
+                        <article class="group-card secundario">
+                            <div class="group-level">SECUNDARIO</div>
+                            <div class="group-body">
+                                <strong>$90.000</strong>
+                                <span class="group-pack">PACK 10 HORAS</span>
+                            </div>
+                        </article>
+                    </div>
+                    <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/542646280182?text=Hola!%20Quiero%20reservar%20un%20lugar%20en%20las%20clases%20grupales%20de%20Matem%C3%A1tica%2C%20F%C3%ADsica%20y%20Qu%C3%ADmica.">
+                        ¡Reservá tu lugar!
+                    </a>
+                </div>
                 <div class="pricing-note">
                     <strong>¿Cómo elegir?</strong>
                     <span>
-                        Los valores cambian según la modalidad que elijas arriba.
+                        Los valores de las clases personalizadas cambian según la modalidad que elijas arriba.
                         Si tenés dudas, consultanos y te ayudamos a armar el plan.
                     </span>
                 </div>
