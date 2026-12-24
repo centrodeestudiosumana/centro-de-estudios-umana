@@ -256,7 +256,7 @@ a {
     position: relative;
 }
 
-.nav-menu a:not(.nav-button):not(.nav-plan-link)::after {
+.nav-menu a:not(.nav-button)::after {
     content: "";
     position: absolute;
     left: 0;
@@ -267,7 +267,7 @@ a {
     transition: width 0.25s ease;
 }
 
-.nav-menu a:not(.nav-button):not(.nav-plan-link):hover::after {
+.nav-menu a:not(.nav-button):hover::after {
     width: 100%;
 }
 
@@ -1485,187 +1485,6 @@ a {
 }
 
 /* =========================================================
-   PLAN CONTINUIDAD - MODAL (CSS PURO)
-   ========================================================= */
-
-.nav-plan-link {
-    cursor: pointer;
-    color: var(--mustard-dark);
-    transition: var(--transition);
-    font-weight: 600;
-    font-size: 0.92rem;
-}
-
-.nav-plan-link:hover {
-    color: var(--rose);
-}
-
-.modal-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(18, 40, 59, 0.78);
-    backdrop-filter: blur(6px);
-    z-index: 10000;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-#toggle-plan-continuidad:checked ~ .modal-overlay {
-    display: flex;
-}
-
-.modal-card {
-    background: var(--paper-card);
-    width: 100%;
-    max-width: 620px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: var(--radius-lg);
-    padding: 35px;
-    position: relative;
-    box-shadow: var(--shadow-hover);
-    border-top: 6px solid var(--mustard);
-    animation: modalFadeIn 0.25s ease;
-}
-
-@keyframes modalFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.btn-cerrar-modal {
-    position: absolute;
-    top: 15px;
-    right: 22px;
-    font-size: 1.8rem;
-    color: var(--ink);
-    cursor: pointer;
-    font-weight: 800;
-    line-height: 1;
-    transition: var(--transition);
-}
-
-.btn-cerrar-modal:hover {
-    color: var(--mustard-dark);
-}
-
-.modal-header h2 {
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 2rem;
-    margin: 4px 0 2px;
-}
-
-.modal-header p {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-bottom: 24px;
-}
-
-.plan-card-info {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--ink);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 16px;
-    position: relative;
-}
-
-.plan-card-info.highlight {
-    border-left-color: var(--mustard);
-    background: var(--mustard-light);
-}
-
-.plan-badge {
-    display: inline-block;
-    font-size: 0.65rem;
-    font-weight: 800;
-    color: var(--mustard-dark);
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-}
-
-.plan-card-info h3 {
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 1.15rem;
-    margin-bottom: 6px;
-}
-
-.plan-card-info p {
-    font-size: 0.88rem;
-    color: var(--text);
-    margin: 0;
-    line-height: 1.5;
-}
-
-.plan-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 16px;
-}
-
-.plan-status-icon {
-    font-size: 1.6rem;
-    display: block;
-    margin-bottom: 6px;
-}
-
-.plan-sub {
-    display: block;
-    font-size: 0.75rem;
-    color: var(--mustard-dark);
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-
-.plan-card-info ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.plan-card-info li {
-    font-size: 0.8rem;
-    color: var(--text);
-    margin-bottom: 8px;
-    line-height: 1.4;
-}
-
-.plan-footer-note {
-    font-size: 0.78rem;
-    font-style: italic;
-    color: var(--text-muted);
-    margin-top: 16px;
-}
-
-.modal-footer {
-    text-align: right;
-    margin-top: 24px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-}
-
-.btn-modal-close {
-    cursor: pointer;
-    display: inline-flex;
-    padding: 10px 24px;
-}
-
-/* =========================================================
    RESPONSIVE DESIGN (MEDIA QUERIES)
    ========================================================= */
 @media (max-width: 1024px) {
@@ -2194,7 +2013,7 @@ img { max-width: 100%; }
     scroll-snap-type: x proximity;
 }
 .nav-menu::-webkit-scrollbar { display: none; }
-.nav-menu a, .nav-menu .nav-plan-link {
+.nav-menu a {
     flex: 0 0 auto;
     padding: 8px 14px;
     border-radius: 999px;
@@ -2214,7 +2033,7 @@ img { max-width: 100%; }
     .nav-menu { gap: 16px; }
     .nav-menu a { font-size: 0.86rem; }
 }
-.brand-info strong, .nav-menu a, .nav-menu .nav-plan-link { white-space: nowrap; }
+.brand-info strong, .nav-menu a { white-space: nowrap; }
 
 @media (max-width: 768px) {
     .container { padding: 0 18px; }
@@ -2278,12 +2097,16 @@ img { max-width: 100%; }
 .group-body strong { font-family: 'Baloo 2', cursive; font-size: 2.4rem; line-height: 1; color: var(--c); }
 .group-pack { background: var(--c); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 6px 16px; border-radius: 999px; }
 @media (max-width: 480px) { .group-grid { grid-template-columns: 1fr; } }
+/* "Pedir turno" destacado en naranja */
+.nav-menu a.nav-turno { color: var(--mustard-dark); font-weight: 700; }
+@media (max-width: 1280px) {
+    .nav-menu a.nav-turno { border-color: var(--mustard); }
+    .nav-menu a.nav-turno.active { background: var(--mustard); border-color: var(--mustard); color: #fff; }
+}
 </style>
 </head>
 <body>
 
-    <!-- Checkbox oculto para controlar la ventana del Plan Continuidad (CSS puro) -->
-    <input type="checkbox" id="toggle-plan-continuidad" style="display: none;">
 
     <!-- =====================================================
          NAVBAR
@@ -2305,12 +2128,7 @@ img { max-width: 100%; }
                 <a href="#profesores">Profesores</a>
                 <a href="#ingresos">Ingresos</a>
                 <a href="#precios">Precios</a>
-                <a href="#turnos">Pedir turno</a>
-
-                <!-- Enlace al Plan Continuidad -->
-                <label for="toggle-plan-continuidad" class="nav-plan-link">
-                    Plan Continuidad
-                </label>
+                <a href="#turnos" class="nav-turno">Pedir turno</a>
 
                 <a href="#faq">FAQ</a>
                 <a href="#contacto" class="nav-button">
@@ -3602,18 +3420,6 @@ img { max-width: 100%; }
                     </details>
                     <details>
                         <summary>
-                            ¿Cómo funciona el Plan Continuidad?
-                        </summary>
-                        <p>
-                            Es nuestro programa de fidelidad para quienes
-                            renuevan mes a mes en término: sumás horas
-                            extra y descuentos crecientes cuanto más
-                            tiempo llevás con nosotros. Podés ver el
-                            detalle completo en "Plan Continuidad" en el menú.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>
                             ¿Cómo puedo solicitar información?
                         </summary>
                         <p>
@@ -3697,62 +3503,6 @@ img { max-width: 100%; }
             </div>
         </div>
     </footer>
-
-    <!-- =====================================================
-         VENTANA MODAL - PLAN CONTINUIDAD (CSS PURO)
-    ====================================================== -->
-    <div class="modal-overlay">
-        <div class="modal-card">
-            <!-- Botón X de cierre vinculado al checkbox -->
-            <label for="toggle-plan-continuidad" class="btn-cerrar-modal">&times;</label>
-
-            <div class="modal-header">
-                <span class="eyebrow">PROGRAMA DE FIDELIDAD ESTUDIANTIL</span>
-                <h2>Plan Continuidad</h2>
-                <p>Centro de Estudios UMANA</p>
-            </div>
-
-            <div class="modal-body">
-                <div class="plan-card-info highlight">
-                    <div class="plan-badge">BENEFICIO MENSUAL</div>
-                    <h3>🎁 1 Hora Académica Extra GRATIS</h3>
-                    <p>Por cada mes renovado a término (abonando dentro de los 10 días posteriores al vencimiento).</p>
-                </div>
-
-                <div class="plan-grid">
-                    <div class="plan-card-info">
-                        <span class="plan-status-icon">🥈</span>
-                        <h3>Estatus Plata</h3>
-                        <span class="plan-sub">6 a 11 meses de permanencia</span>
-                        <ul>
-                            <li><strong>5% de descuento permanente</strong> sobre la cuota mensual contratada.</li>
-                            <li><strong>Prioridad de selección horaria</strong> en cada renovación.</li>
-                        </ul>
-                    </div>
-
-                    <div class="plan-card-info">
-                        <span class="plan-status-icon">🥇</span>
-                        <h3>Estatus Oro</h3>
-                        <span class="plan-sub">12 o más meses de permanencia</span>
-                        <ul>
-                            <li><strong>5% de descuento blindado</strong> para todo el año lectivo siguiente.</li>
-                            <li><strong>10% de descuento acumulable</strong> en talleres de verano y cursillos intensivos.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <p class="plan-footer-note">
-                    * El beneficio se mantiene activo registrando el pago en término dentro de los plazos estipulados.
-                </p>
-            </div>
-
-            <div class="modal-footer">
-                <label for="toggle-plan-continuidad" class="btn btn-primary btn-modal-close">
-                    Entendido
-                </label>
-            </div>
-        </div>
-    </div>
 
     <!-- =====================================================
          WHATSAPP FLOTANTE
